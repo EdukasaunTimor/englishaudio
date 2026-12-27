@@ -1,0 +1,211 @@
+:root {
+  --brand-blue: #12254A;
+  --surface-blue: #1B3466;
+  --surface-hover: #23427E;
+  --surface-active: #2A4E93;
+  --border-subtle: rgba(255, 255, 255, 0.22);
+  --border-strong: rgba(255, 255, 255, 0.85);
+  --text-light: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --focus-ring: #93C5FD;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--brand-blue);
+  color: var(--text-light);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem 1.15rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.page-header {
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(1.5rem, 5vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Filter dropdowns */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.filter-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.65rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-light);
+  background-color: var(--surface-blue);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.filter-field select:focus-visible,
+.track-btn:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.filter-field select option {
+  background-color: var(--brand-blue);
+  color: var(--text-light);
+}
+
+/* Track list */
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.track-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-light);
+  background-color: var(--surface-blue);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.track-btn:hover {
+  background-color: var(--surface-hover);
+}
+
+.track-btn.active {
+  background-color: var(--surface-active);
+  border: 2px solid var(--border-strong);
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--text-muted);
+  background-color: var(--surface-blue);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius);
+}
+
+/* Audio player card (sticky so controls stay reachable while scrolling long track lists) */
+.player-card {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  background-color: var(--surface-blue);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+.now-playing {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+audio {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Video card */
+.info-card {
+  background-color: var(--surface-blue);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.video-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Footer */
+footer {
+  padding: 1.5rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.footer-logo {
+  width: 112px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cache-status {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

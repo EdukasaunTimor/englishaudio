@@ -1,0 +1,7 @@
+GEMINI.md
+samples/
+grade*-originals/
+grade*-enhanced/
+grade*-podcast_enhanced/
+.DS_Store
+Thumbs.db

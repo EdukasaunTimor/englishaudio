@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12254A">
+  <meta name="apple-mobile-web-app-title" content="English Audio">
+  <title>English Audio</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./images/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./images/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>English Audio</h1>
+    </header>
+
+    <section class="filters" aria-label="Filter audio lessons">
+      <label class="filter-field" for="grade-select">
+        <span>Grade</span>
+        <select id="grade-select">
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+        </select>
+      </label>
+
+      <label class="filter-field" for="period-select">
+        <span>Period</span>
+        <select id="period-select">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="player-card" class="player-card" aria-label="Audio player">
+      <p id="now-playing" class="now-playing">Select a track to listen</p>
+      <audio id="player" controls preload="none"></audio>
+    </section>
+
+    <section id="video-section" class="info-card" aria-label="Lesson video preview" hidden>
+      <div class="video-frame">
+        <iframe
+          id="video-iframe"
+          title="Lesson video preview"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="video-note">Previewing via YouTube (streaming only, not cached offline).</p>
+    </section>
+
+    <section id="track-list" class="track-list" aria-label="Audio tracks"></section>
+  </main>
+
+  <footer>
+    <img src="images/logo.png" alt="Edukasaun Timor logo" class="footer-logo">
+    <p id="cache-status" class="cache-status" aria-live="polite">Checking offline audio…</p>
+  </footer>
+</body>
+</html>
